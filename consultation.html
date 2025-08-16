@@ -1,0 +1,97 @@
+ <html>
+  <section style="font-family: Arial, sans-serif; padding: 40px; max-width: 1000px; margin: auto; line-height: 1.6;">
+  <h1 style="color: #2C3E50; font-size: 36px; text-align: center;">Consultation</h1>
+  <p style="font-size: 18px; text-align: center; max-width: 800px; margin: auto;">
+    At <strong>Certinty Company</strong>, a proud subsidiary of <strong>Gushing Springs Nigeria Ltd</strong>,
+    we are committed to delivering premium-quality food products that meet the highest standards of taste, hygiene, and customer satisfaction.
+  </p>
+  
+  <div style="display: flex; gap: 20px; flex-wrap: wrap; justify-content: center; margin-top: 30px;">
+    <div style="flex: 1 1 300px; text-align: center; background: #fff; border-radius: 12px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); padding: 20px;">
+      <img src="YOUR-LINK-TO-RICE-IMAGE.jpg" alt="Certinty Rice" style="max-width: 100%; border-radius: 12px;">
+      <h3 style="margin-top: 15px; color: #27AE60;">Certinty Rice</h3>
+      <p>100% sorted, premium quality rice with great taste – perfect for homes, events, and wholesale supply.</p>
+    </div>
+
+    <div style="flex: 1 1 300px; text-align: center; background: #fff; border-radius: 12px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); padding: 20px;">
+      <img src="YOUR-LINK-TO-BREAD-IMAGE.jpg" alt="Certainty Bread" style="max-width: 100%; border-radius: 12px;">
+      <h3 style="margin-top: 15px; color: #E67E22;">Certainty Bread</h3>
+      <p>Freshly baked, soft, and delicious bread made from the finest ingredients, perfect for every occasion.</p>
+    </div>
+  </div>
+
+  <h2 style="color: #2C3E50; margin-top: 40px;">Why Consult With Us?</h2>
+  <ul style="font-size: 16px; line-height: 1.8;">
+    <li>Select the right product for your business, event, or personal use.</li>
+    <li>Discuss bulk supply options with competitive pricing.</li>
+    <li>Create flexible delivery schedules that match your demand.</li>
+    <li>Explore partnership opportunities in distribution and retail.</li>
+  </ul>
+
+  <h2 style="color: #2C3E50; margin-top: 40px;">How to Book a Consultation</h2>
+  <ol style="font-size: 16px; line-height: 1.8;">
+    <li><strong>Contact Us</strong> – via phone, email, or our online form.</li>
+    <li><strong>Discuss Your Needs</strong> – in-person or virtual meeting.</li>
+    <li><strong>Get a Custom Plan</strong> – tailored supply recommendations, pricing, and delivery timelines.</li>
+  </ol>
+<div class="panel">
+      <h2>Book a Consultation</h2>
+      <form id="consultation-form">
+        <div class="row">
+          <input required name="name" placeholder="Full Name" />
+          <input required type="email" name="email" placeholder="Email" />
+        </div>
+        <div class="row">
+          <input name="phone" placeholder="Phone / WhatsApp" />
+          <input name="company" placeholder="Company / Organization" />
+        </div>
+        <div class="row">
+          <select name="product">
+            <option value="Certinty Rice">Certinty Rice</option>
+            <option value="Certainty Bread">Certainty Bread</option>
+            <option value="Both">Both</option>
+          </select>
+          <input name="quantity" placeholder="Estimated Quantity (e.g., 200 bags, 500 loaves)" />
+        </div>
+        <textarea name="message" placeholder="Tell us about your needs (location, delivery timeline, other details)"></textarea>
+        <button class="submit" type="submit">Send Request</button>
+        <p id="form-status" class="muted" style="margin:6px 0 0"></p>
+      </form>
+    </div>
+  </section>
+
+  <footer class="container">
+    © <span id="year"></span> Certinty Company — a subsidiary of Gushing Springs Nigeria Ltd. All rights reserved.
+  </footer>
+
+  <script>
+    // Current year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Lightweight mailto handler. Replace TO_EMAIL with your real email address.
+    const TO_EMAIL = 'okey.ogbenna@gmail.com';
+    document.getElementById('consultation-form').addEventListener('submit', function(e){
+      e.preventDefault();
+      const data = new FormData(e.target);
+      const lines = [
+        'New consultation request from Certinty Company website:',
+        '',
+        `Name: ${data.get('name')}`,
+        `Email: ${data.get('email')}`,
+        `Phone: ${data.get('phone') || ''}`,
+        `Company: ${data.get('company') || ''}`,
+        `Product: ${data.get('product')}`,
+        `Quantity: ${data.get('quantity') || ''}`,
+        '',
+        (data.get('message') || 'No additional message.')
+      ];
+      const subject = encodeURIComponent('Consultation Request');
+      const body = encodeURIComponent(lines.join('\n'));
+      const mailto = `mailto:${TO_EMAIL}?subject=${subject}&body=${body}`;
+      window.location.href = mailto;
+      document.getElementById('form-status').textContent = 'Opening your email app… If nothing opens, email us directly at ' + TO_EMAIL + '.';
+    });
+  </script>
+
+</section>
+ </html>
